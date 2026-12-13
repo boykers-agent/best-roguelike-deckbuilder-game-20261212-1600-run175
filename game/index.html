@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sungrain Caravan — Roguelike Deckbuilder of the Solar Dunes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"><div id="sun"></div><div class="dune d1"></div><div class="dune d2"></div><div class="dune d3"></div></div>
+<header id="topbar">
+  <div id="brand">☀️ SUNGRAIN CARAVAN <span>roguelike deckbuilder</span></div>
+  <div id="runstats"></div>
+  <div id="topbtns">
+    <button id="btn-deck" title="View deck">🂠 Deck <b id="deckcount">10</b></button>
+    <button id="btn-help" title="How to play (H)">? Help</button>
+    <button id="btn-mute" title="Mute (M)">🔊</button>
+    <button id="btn-new" title="New run">↻ New run</button>
+  </div>
+</header>
+<main id="stage"></main>
+<div id="overlay" hidden></div>
+<div id="toast" hidden></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

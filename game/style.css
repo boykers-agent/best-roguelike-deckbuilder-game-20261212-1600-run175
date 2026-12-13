@@ -1,0 +1,110 @@
+/* style.css — Sungrain Caravan look: noon desert. Amber sky, terracotta
+   dunes, plum shadows, cream cards with rust borders. Bright and dense so
+   the combat cover reads at a glance: intents, hand, energy, Heat. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#3a1c10;--cream:#fff6e0;--rust:#b3401e;--amber:#f2a007;--plum:#4a234a;--sand:#f7d774;--green:#2e7d4f}
+html,body{height:100%}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);overflow:hidden;background:linear-gradient(#ffd98a 0%,#ffb35c 34%,#f08a3c 58%,#d96b2b 100%)}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+#sun{position:absolute;top:34px;right:110px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff8d6,#ffd23e 55%,rgba(255,160,0,.0) 72%)}
+.dune{position:absolute;left:-10%;width:130%;border-radius:50%}
+.d1{bottom:120px;height:220px;background:#e88b3a;opacity:.55}
+.d2{bottom:40px;height:200px;background:#d96b2b;opacity:.7}
+.d3{bottom:-90px;height:210px;background:#b94f1d;opacity:.85}
+button{font-family:inherit;cursor:pointer}
+#topbar{position:relative;z-index:5;display:flex;align-items:center;gap:9px;padding:6px 12px;height:44px;background:linear-gradient(#5a2436,#431a2c);color:#ffe9bd;box-shadow:0 3px 10px rgba(60,20,0,.45)}
+#brand{font-weight:bold;letter-spacing:.5px;font-size:16.5px;white-space:nowrap}
+#brand span{font-size:12px;opacity:.8;letter-spacing:2px;text-transform:uppercase}
+#runstats{display:flex;gap:5px;flex:1;flex-wrap:nowrap;font-size:13.5px;overflow:hidden}
+#runstats .pill{background:rgba(255,233,189,.14);border:1px solid rgba(255,233,189,.45);border-radius:20px;padding:2px 11px;white-space:nowrap}
+#runstats .pill b{color:#ffd23e}
+#topbtns{display:flex;gap:6px}
+#topbtns button{background:#7a2f22;color:#ffe9bd;border:1px solid #c97b4a;border-radius:8px;padding:5px 11px;font-size:14px}
+#topbtns button:hover{background:#96401f}
+#stage{position:relative;z-index:2;height:calc(100vh - 44px);display:flex;flex-direction:column}
+.panel{margin:auto;background:linear-gradient(#fff8e2,#ffe9bd);border:3px solid var(--rust);border-radius:16px;box-shadow:0 14px 40px rgba(70,25,0,.5);padding:22px 30px;max-width:880px;text-align:center}
+.panel h1{font-size:44px;color:var(--rust);letter-spacing:1px;text-shadow:0 2px 0 #ffd98a}
+.panel h2{font-size:30px;color:var(--rust);margin-bottom:8px}
+.panel p{font-size:16.5px;line-height:1.45;margin:8px 0}
+.bigbtn{background:linear-gradient(#e86a1e,#b3401e);color:#fff6e0;border:2px solid #7a2f22;border-radius:12px;font-size:21px;font-weight:bold;padding:12px 34px;box-shadow:0 5px 0 #7a2f22;margin:10px 4px}
+.bigbtn:hover{filter:brightness(1.12)} .bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2f22}
+.smallbtn{background:#fff6e0;border:2px solid var(--rust);color:var(--rust);border-radius:9px;font-size:15px;font-weight:bold;padding:7px 16px;margin:4px}
+.smallbtn:hover{background:#ffe9bd}.smallbtn:disabled{opacity:.45;cursor:default}
+/* ---- cards ---- */
+.card{position:relative;width:134px;height:188px;flex:0 0 auto;background:linear-gradient(#fffdf4,#ffedbe);border:3px solid #8a4a1d;border-radius:12px;box-shadow:0 6px 14px rgba(70,25,0,.45);padding:22px 8px 16px;text-align:center;transition:transform .13s,box-shadow .13s;user-select:none}
+.card.attack{border-color:#b3401e}.card.skill{border-color:#2e7d4f}.card.power{border-color:#6a2a7a;background:linear-gradient(#fdf4ff,#f3dcff)}
+.card.curse{border-color:#333;background:linear-gradient(#d8d0c0,#b8ac94)}
+.card .cost{position:absolute;top:-10px;left:-10px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#f2a007 70%);border:2px solid #8a4a1d;font-weight:bold;font-size:19px;line-height:31px;color:#5a2c00;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.card .cname{font-weight:bold;font-size:15.5px;line-height:1.12;min-height:35px;color:#4a1e08}
+.card .cicon{font-size:39px;line-height:1.15;margin:2px 0}
+.card .ctype{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a4a1d;font-weight:bold}
+.card .ctext{font-size:12.8px;line-height:1.22;margin-top:3px}
+.card .rarity{position:absolute;bottom:5px;left:0;right:0;font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.65}
+.card.playable{cursor:pointer}.card.playable:hover{transform:translateY(-26px) scale(1.06);box-shadow:0 16px 26px rgba(70,25,0,.55);z-index:9}
+.card.selected{transform:translateY(-30px) scale(1.07);outline:4px solid #ffd23e;z-index:9}
+.card.unaffordable{filter:grayscale(.55) brightness(.88)}
+.card .key{position:absolute;top:-9px;right:-7px;background:var(--plum);color:#ffe9bd;border-radius:6px;font-size:12px;padding:1px 6px;font-weight:bold}
+.cardrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* ---- combat ---- */
+#combat{flex:1;display:flex;flex-direction:column;padding:6px 16px 4px}
+#battlehead{display:flex;align-items:center;gap:12px;justify-content:center;font-size:17px;font-weight:bold;color:#4a1e08}
+#battlehead .forecast{background:rgba(74,35,74,.85);color:#ffe9bd;border-radius:16px;padding:3px 14px;font-size:15px}
+#arena{flex:1;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px;min-height:0}
+#hero,#foes{display:flex;gap:26px;align-items:flex-end}
+.fighter{text-align:center;position:relative;width:168px}
+.fighter .sprite{font-size:88px;line-height:1.05;filter:drop-shadow(0 10px 8px rgba(70,25,0,.45));transition:transform .15s}
+.fighter.boss .sprite{font-size:124px}
+.fighter.hit .sprite{transform:translateX(7px) rotate(2deg)}
+.fighter .fname{font-weight:bold;font-size:16px;background:rgba(255,246,224,.88);border-radius:8px;padding:1px 6px;display:inline-block}
+.hpbar{height:19px;background:rgba(58,28,16,.75);border:2px solid #5a2c00;border-radius:10px;overflow:hidden;position:relative;margin-top:4px}
+.hpbar i{display:block;height:100%;background:linear-gradient(#ff7a4d,#c62f12);transition:width .3s}
+.hpbar.hero i{background:linear-gradient(#7ed957,#2e7d4f)}
+.hpbar span{position:absolute;inset:0;color:#fff;font-size:13.5px;font-weight:bold;line-height:16px;text-shadow:0 1px 2px #000}
+.badges{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px;min-height:23px}
+.badge{background:rgba(255,246,224,.92);border:1.5px solid #8a4a1d;border-radius:12px;font-size:13px;font-weight:bold;padding:0 8px}
+.intent{display:inline-block;background:linear-gradient(#fff,#ffe0b3);border:2.5px solid var(--rust);color:#8a1e08;border-radius:18px;font-weight:bold;font-size:18px;padding:3px 15px;margin-bottom:5px;box-shadow:0 4px 9px rgba(70,25,0,.4)}
+.intent.buff{border-color:#6a2a7a;color:#4a145a}.intent.guard{border-color:#2e5d8a;color:#173d5c}
+.fighter.targetable{cursor:pointer}.fighter.targetable .sprite{animation:bob .7s infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.floater{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:30px;font-weight:bold;color:#fff;text-shadow:0 2px 0 #8a1e08,0 0 12px rgba(255,80,0,.8);animation:floatUp 1s forwards;pointer-events:none;z-index:20;white-space:nowrap}
+.floater.good{color:#b6ffb6;text-shadow:0 2px 0 #14532d}
+@keyframes floatUp{to{transform:translate(-50%,-64px);opacity:0}}
+#handbar{display:flex;align-items:flex-end;gap:12px;padding:2px 6px 8px}
+#energy{text-align:center;flex:0 0 auto}
+#energy .orb{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2a007 62%,#b3401e);border:3px solid #7a2f22;color:#fff;font-size:30px;font-weight:bold;line-height:70px;text-shadow:0 2px 3px rgba(0,0,0,.5);box-shadow:0 6px 16px rgba(70,25,0,.5)}
+#energy .elabel,#heat .elabel{font-size:12px;font-weight:bold;letter-spacing:1px;color:#4a1e08;text-transform:uppercase}
+#heat{text-align:center;flex:0 0 auto;background:rgba(255,246,224,.88);border:2px solid var(--rust);border-radius:12px;padding:6px 9px}
+#heat .pips{font-size:19px;letter-spacing:2px}
+#hand{flex:1;display:flex;justify-content:center;align-items:flex-end;min-height:198px}
+#hand .card{margin:0 -9px;transform-origin:50% 120%}
+.pile{text-align:center;flex:0 0 auto;font-weight:bold;font-size:14px;color:#4a1e08}
+.pile .stack{width:58px;height:82px;margin:0 auto 3px;border-radius:8px;border:2.5px solid #8a4a1d;background:repeating-linear-gradient(45deg,#b3401e 0 8px,#96401f 8px 16px);color:#ffe9bd;font-size:24px;line-height:78px;box-shadow:0 5px 10px rgba(70,25,0,.45)}
+#endturn{background:linear-gradient(#e86a1e,#b3401e);color:#fff6e0;border:2.5px solid #7a2f22;border-radius:14px;font-size:19px;font-weight:bold;padding:16px 20px;box-shadow:0 5px 0 #7a2f22;flex:0 0 auto}
+#endturn:hover{filter:brightness(1.12)}
+#log{height:24px;text-align:center;font-size:15.5px;font-weight:bold;color:#4a1e08;text-shadow:0 1px 0 rgba(255,246,224,.7)}
+#charms{display:flex;gap:5px;justify-content:center;min-height:30px}
+.charm{background:rgba(255,246,224,.92);border:2px solid #8a4a1d;border-radius:14px;padding:1px 9px;font-size:14px;font-weight:bold;cursor:help}
+.potion{cursor:pointer}.potion:hover{background:#ffd98a}
+/* ---- map ---- */
+#mapwrap{flex:1;display:flex;flex-direction:column;align-items:center;padding:4px 10px}
+#mapwrap h2{font-size:24px;color:#5a1e08;text-shadow:0 1px 0 #ffe9bd}
+#map{position:relative;width:980px;max-width:96vw;flex:1}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:47px;height:47px;border-radius:50%;border:3px solid #8a4a1d;background:radial-gradient(circle at 35% 30%,#fffdf4,#ffd98a);font-size:22px;line-height:42px;text-align:center;box-shadow:0 5px 11px rgba(70,25,0,.45);z-index:2}
+.node small{display:block;font-size:9px;font-weight:bold;line-height:1;margin-top:-11px;color:#5a2c00}
+.node.avail{cursor:pointer;outline:4px solid #fff3b0;animation:pulse 1s infinite alternate}
+.node.avail:hover{transform:translate(-50%,-50%) scale(1.14)}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(255,210,62,.8)}to{box-shadow:0 0 0 13px rgba(255,210,62,0)}}
+.node.done{filter:grayscale(.7);opacity:.55}.node.boss{width:66px;height:66px;font-size:34px;line-height:60px;border-color:var(--plum);background:radial-gradient(circle at 35% 30%,#6a3a7a,#2c1233);color:#ffe9bd}
+.node.boss small{color:#ffd98a;margin-top:-16px}
+.node.current{outline:4px solid var(--rust)}
+/* ---- shop / lists ---- */
+.shopgrid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.price{font-weight:bold;color:#8a5a00;font-size:17px;margin-top:5px}
+.listbox{text-align:left;max-width:760px;margin:10px auto;font-size:16px;line-height:1.5}
+#overlay[hidden],#toast[hidden]{display:none!important}
+#overlay{position:fixed;inset:0;background:rgba(43,18,8,.72);z-index:50;display:flex;overflow:auto;padding:26px}
+#overlay .panel{margin:auto;max-width:960px;max-height:92vh;overflow:auto}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--plum);color:#ffe9bd;border:2px solid #ffd23e;border-radius:14px;padding:10px 24px;font-size:18px;font-weight:bold;z-index:60;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.kbd{background:#4a1e08;color:#ffe9bd;border-radius:5px;padding:0 7px;font-family:monospace;font-size:14px}
+@media (max-width:900px){.card{width:112px;height:168px}.fighter .sprite{font-size:66px}#brand span{display:none}}
